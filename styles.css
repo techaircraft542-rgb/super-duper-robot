@@ -1,0 +1,179 @@
+/* ===== Base & Smooth Scroll ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== Subtle Hero Grid ===== */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 158, 11, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+}
+
+/* ===== Floating Ambient Orbs ===== */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float-orb 10s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -160px;
+  left: calc(50% - 380px);
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.34), rgba(234, 88, 12, 0.08) 65%, transparent);
+}
+
+.orb-2 {
+  width: 420px;
+  height: 420px;
+  top: 40px;
+  left: calc(50% + 40px);
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.25), rgba(245, 158, 11, 0.08) 65%, transparent);
+  animation-delay: -5s;
+}
+
+@keyframes float-orb {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-22px) scale(1.06);
+  }
+}
+
+/* ===== Animated Gradient Headline ===== */
+.gradient-text-animated {
+  background: linear-gradient(120deg, #fbbf24, #f97316, #fde047, #fbbf24);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-flow 5s ease infinite;
+}
+
+@keyframes gradient-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ===== Button Pulse Glow & Shimmer ===== */
+.btn-primary-glow {
+  position: relative;
+  animation: pulse-glow-amber 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow-amber {
+  0%, 100% {
+    box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35), 0 0 0 0 rgba(251, 191, 36, 0.45);
+  }
+  50% {
+    box-shadow: 0 14px 36px rgba(234, 88, 12, 0.5), 0 0 0 12px rgba(251, 191, 36, 0);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  animation: shimmer-sweep 3.4s ease-in-out infinite;
+}
+
+@keyframes shimmer-sweep {
+  0%, 60% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(340%) skewX(-20deg);
+  }
+}
+
+/* ===== Subtle Rocket Bounce ===== */
+.animate-bounce-subtle {
+  animation: bounce-subtle 2.2s ease-in-out infinite;
+}
+
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ===== CTA Banner Glow ===== */
+.cta-glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.32) 0%, transparent 70%);
+  filter: blur(35px);
+}
+
+/* ===== Navbar Scrolled State ===== */
+.navbar-scrolled {
+  background: rgba(2, 6, 23, 0.92) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== Scroll Reveal States ===== */
+.reveal,
+.feature-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.reveal.is-visible,
+.feature-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Accessibility: Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .gradient-text-animated,
+  .btn-primary-glow,
+  .btn-shimmer::after,
+  .animate-bounce-subtle {
+    animation: none;
+  }
+
+  .reveal,
+  .feature-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
